@@ -25,7 +25,7 @@ spec:
         effect: NoSchedule
       containers:
       - name: s142-vis
-        image: harbor.dxp/dxp/s142-vis:latest
+        image: harbor.harbor.svc.cluster.local/dxp/s142-vis:e6c5da2
         imagePullPolicy: Always
         envFrom:
         # S105 -- token renomme (etait PLACEHOLDER_DB_SECRET, majuscules
@@ -39,6 +39,8 @@ spec:
         env:
         - name: ALLOWED_ORIGINS
           value: ""
+        - name: DXP_DEPENDENCIES
+          value: '[]'
         ports:
         - containerPort: 3000
         resources:
